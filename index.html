@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>HOUT EANGCHHAY – UX/UI Designer</title>
+<meta name="description" content="Portfolio of Hout Eangchhay, a UX/UI and web designer creating clean, modern digital products.">
 <meta name="claude:search" content="A dark, neon-styled personal portfolio website for a UX/UI and web designer. Menu with Home, Services, Skills, Education and Contact. Includes hero, skills tiles, featured projects, services, education timeline and contact. Similar to a Behance or Dribbble designer portfolio.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/eangchhay-profile.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="Style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
@@ -17,6 +19,7 @@
         <a href="#home" class="on">Home</a>
         <a href="#services">Services</a>
         <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </div>
@@ -29,7 +32,7 @@
   <div class="hero" id="home">
     <div>
       <span class="badge"><span class="badge-dot" aria-hidden="true"></span>HOUT EANGCHHAY</span>
-      <h1>Hi! I’m a <span class="g">HOUT EANGCHHAY</span></h1>
+      <h1>Hi! I’m a <span class="g">UX/UI Designer</span></h1>
       <p class="lede">I design clean, modern and easy-to-use websites and apps that help brands grow and stand out online.</p>
       <div class="cta">
         <a class="btn p" href="#contact">Contact me</a>
@@ -206,7 +209,8 @@
     </div>
     <div class="cf">
       <input id="em" type="email" placeholder="Your email address" aria-label="Your email address">
-      <a id="send" class="btn p" href="mailto:">Send message</a>
+      <a id="send" class="btn p" href="mailto:" aria-disabled="true">Send message</a>
+      <p id="email-status" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -221,10 +225,24 @@
 <script>
   var em = document.getElementById('em');
   var sd = document.getElementById('send');
+  var status = document.getElementById('email-status');
 
   em.addEventListener('input', function () {
+    var valid = em.validity.valid && em.value.trim() !== '';
+    sd.setAttribute('aria-disabled', valid ? 'false' : 'true');
+    status.textContent = '';
+  });
+
+  sd.addEventListener('click', function (event) {
+    if (!em.validity.valid || em.value.trim() === '') {
+      event.preventDefault();
+      status.textContent = 'Please enter a valid email address.';
+      em.focus();
+      return;
+    }
+
     sd.href = 'mailto:?subject=' + encodeURIComponent('Portfolio enquiry') +
-      '&body=' + encodeURIComponent('Reply to: ' + em.value);
+      '&body=' + encodeURIComponent('Reply to: ' + em.value.trim());
   });
 
   var sk = document.getElementById('skills');
@@ -254,7 +272,7 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
 
-    document.querySelectorAll('#home, #services, #skills, #education, #contact')
+    document.querySelectorAll('#home, #services, #skills, #projects, #education, #contact')
       .forEach(function (section) {
         sectionObserver.observe(section);
       });
